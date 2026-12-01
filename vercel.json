@@ -1,11 +1,11 @@
 {
-  "framework": "express",
-  "installCommand": "npm install --include=dev",
+  "framework": "node",
+  "buildCommand": "tsc -b",
+  "outputDirectory": "src",
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "/api"
+      "destination": "/src/main.js"
     }
   ]
 }
-
