@@ -1,6 +1,16 @@
 /* eslint-disable no-process-env */
+import dotenv from 'dotenv';
 import logger from 'jet-logger';
 import { z } from 'zod';
+
+// dotenv.config({
+//   path:
+//     process.env.NODE_ENV?.toLowerCase() === 'production'
+//       ? 'config/.env.production'
+//       : 'config/.env.development',
+// });
+
+dotenv.config()
 
 // ========================================================================= //
 //                                 CONSTANTS                                 //
@@ -15,7 +25,7 @@ export type NodeEnvs = z.infer<typeof NodeEnvsEnum>;
 
 export const Env = {
   NODE_ENV: process.env.NODE_ENV?.toLowerCase(),
-  PORT: Number(process.env.PORT),
+  PORT: Number(process.env.PORT) || 3000,
   DATABASE_URL: process.env.DATABASE_URL,
   FIREBASE_PROJECT_ID: process.env.FIREBASE_PROJECT_ID,
   FIREBASE_CLIENT_EMAIL: process.env.FIREBASE_CLIENT_EMAIL,
