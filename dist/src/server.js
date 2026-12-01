@@ -1,7 +1,7 @@
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
+import { createRequire } from 'node:module';
 import express, {} from 'express';
-import * as helmetModule from 'helmet';
 import logger from 'jet-logger';
 import morgan from 'morgan';
 import path from 'path';
@@ -9,6 +9,8 @@ import { RouteError } from "./common/classes/route-errors.js";
 import HttpStatusCodes from "./common/constants/HttpStatusCodes.js";
 import { Env, NodeEnvs } from "./common/constants/env.constants.js";
 import { apiRouter, BASE_API_PATH } from "./routers/index.js";
+const require = createRequire(import.meta.url);
+const helmet = require('helmet');
 // ========================================================================= //
 //                                   EXEC                                    //
 // ========================================================================= //
@@ -25,7 +27,7 @@ if (Env.NODE_ENV === NodeEnvs.DEVELOPMENT) {
 }
 // Security
 if (Env.NODE_ENV === NodeEnvs.PRODUCTION) {
-    app.use(helmetModule.default());
+    app.use(helmet());
 }
 // Add APIs, must be after middlewareS
 app.use(BASE_API_PATH, apiRouter);

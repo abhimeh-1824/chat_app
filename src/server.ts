@@ -1,11 +1,13 @@
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
+import { createRequire } from 'node:module';
 import express, {
   type NextFunction,
   type Request,
+  type RequestHandler,
   type Response,
 } from 'express';
-import * as helmetModule from 'helmet';
+import type { HelmetOptions } from 'helmet';
 import logger from 'jet-logger';
 import morgan from 'morgan';
 import path from 'path';
@@ -15,6 +17,11 @@ import HttpStatusCodes from './common/constants/HttpStatusCodes.ts';
 
 import { Env, NodeEnvs } from './common/constants/env.constants.ts';
 import { apiRouter, BASE_API_PATH } from './routers/index.ts';
+
+const require = createRequire(import.meta.url);
+const helmet = require('helmet') as (
+  options?: Readonly<HelmetOptions>,
+) => RequestHandler;
 
 // ========================================================================= //
 //                                   EXEC                                    //
@@ -37,7 +44,7 @@ if (Env.NODE_ENV === NodeEnvs.DEVELOPMENT) {
 
 // Security
 if (Env.NODE_ENV === NodeEnvs.PRODUCTION) {
-  app.use(helmetModule.default());
+  app.use(helmet());
 }
 
 // Add APIs, must be after middlewareS
