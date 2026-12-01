@@ -5,7 +5,7 @@ import express, {
   type Request,
   type Response,
 } from 'express';
-import helmet from 'helmet';
+import * as helmetModule from 'helmet';
 import logger from 'jet-logger';
 import morgan from 'morgan';
 import path from 'path';
@@ -37,7 +37,7 @@ if (Env.NODE_ENV === NodeEnvs.DEVELOPMENT) {
 
 // Security
 if (Env.NODE_ENV === NodeEnvs.PRODUCTION) {
-  app.use(helmet());
+  app.use(helmetModule.default());
 }
 
 // Add APIs, must be after middlewareS
