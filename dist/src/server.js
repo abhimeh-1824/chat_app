@@ -35,6 +35,9 @@ app.use(BASE_API_PATH, apiRouter);
 // as an error handler.
 app.use((err, _, res, _next) => {
     if (err instanceof RouteError) {
+        if (err.status >= HttpStatusCodes.INTERNAL_SERVER_ERROR) {
+            console.error(err);
+        }
         return res
             .status(err.status)
             .json({ error: err.message, errors: err.errors });
@@ -52,6 +55,7 @@ app.use((err, _, res, _next) => {
                 .json({ error: 'Request body too large' });
         }
     }
+    console.error(err);
     return res
         .status(HttpStatusCodes.INTERNAL_SERVER_ERROR)
         .json({ error: 'Internal Server Error' });
