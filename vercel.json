@@ -1,11 +1,13 @@
+
 {
-  "framework": "node",
-  "buildCommand": "tsc -b",
-  "outputDirectory": "src",
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/src/main.js"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "express",
+  "functions": {
+    "src/main.ts": {
+      "includeFiles": [
+        "src/views/**/*",
+        "src/public/**/*"
+      ]
     }
-  ]
+  }
 }
