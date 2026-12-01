@@ -2,13 +2,6 @@
 import dotenv from 'dotenv';
 import logger from 'jet-logger';
 import { z } from 'zod';
-// dotenv.config({
-//   path:
-//     process.env.NODE_ENV?.toLowerCase() === 'production'
-//       ? 'config/.env.production'
-//       : 'config/.env.development',
-// });
-dotenv.config();
 // ========================================================================= //
 //                                 CONSTANTS                                 //
 // ========================================================================= //
@@ -17,8 +10,13 @@ export const NodeEnvs = {
     DEVELOPMENT: 'development',
     PRODUCTION: 'production',
 };
+const nodeEnv = process.env.NODE_ENV?.toLowerCase();
+const envPath = nodeEnv === NodeEnvs.PRODUCTION
+    ? 'config/.env.production'
+    : 'config/.env.development';
+dotenv.config();
 export const Env = {
-    NODE_ENV: process.env.NODE_ENV?.toLowerCase(),
+    NODE_ENV: nodeEnv ?? NodeEnvs.DEVELOPMENT,
     PORT: Number(process.env.PORT) || 3000,
     DATABASE_URL: process.env.DATABASE_URL,
     FIREBASE_PROJECT_ID: process.env.FIREBASE_PROJECT_ID,
@@ -26,6 +24,8 @@ export const Env = {
     FIREBASE_PRIVATE_KEY: process.env.FIREBASE_PRIVATE_KEY,
     JWT_SECRET: process.env.JWT_SECRET,
 };
+logger.info(`Environment variables loaded from: ${envPath}`);
+logger.info(`Environment variables: ${JSON.stringify(Env, null, 2)}`);
 // ========================================================================= //
 //                                   EXEC                                    //
 // ========================================================================= //
