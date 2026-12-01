@@ -1,10 +1,10 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
-import { BadRequestError, ForbiddenError, InternalServerError, NotFoundError, UnauthorizedError, } from '#src/common/classes/route-errors.ts';
-import { Env } from '#src/common/constants/env.constants.ts';
-import ChatQuery from '../chats/chat.query.ts';
-import UserQuery from './user.query.ts';
-import { UserValidation } from './user.validation.ts';
+import { BadRequestError, ForbiddenError, InternalServerError, NotFoundError, UnauthorizedError, } from "../common/classes/route-errors.js";
+import { Env } from "../common/constants/env.constants.js";
+import ChatQuery from "../chats/chat.query.js";
+import UserQuery from "./user.query.js";
+import { UserValidation } from "./user.validation.js";
 class UserController {
     // Register a new user.
     async register(req, res, next) {

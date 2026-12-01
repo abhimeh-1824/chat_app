@@ -4,13 +4,13 @@
   "type": "module",
   "scripts": {
     "install:clean": "node -e \"fs.rmSync('node_modules', { recursive: true, force: true }); fs.rmSync('package-lock.json', { force: true })\" && npm i",
-    "dev": "node --env-file=config/.env.development --watch src/main.ts",
+    "dev": "node --env-file=config/.env.development --watch src/index.ts",
     "build": "tsc -b",
     "lint": "eslint .",
     "format": "prettier --write .",
     "db:generate": "node --env-file=config/.env.development node_modules/drizzle-kit/bin.js generate",
     "db:migrate": "node --env-file=config/.env.development node_modules/drizzle-kit/bin.js migrate",
-    "start": "node src/main.ts",
+    "start": "node dist/src/index.js",
     "typecheck": "tsc -b --noEmit"
   },
   "imports": {

@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
-import { Env } from '#src/common/constants/env.constants.ts';
-import { InternalServerError, RouteError, } from '#src/common/classes/route-errors.ts';
+import { Env } from "../common/constants/env.constants.js";
+import { InternalServerError, RouteError, } from "../common/classes/route-errors.js";
 function authenticate(req, _res, next) {
     try {
         const token = req.cookies?.accessToken;

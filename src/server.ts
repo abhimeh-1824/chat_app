@@ -10,8 +10,8 @@ import logger from 'jet-logger';
 import morgan from 'morgan';
 import path from 'path';
 
-import { RouteError } from '#src/common/classes/route-errors.ts';
-import HttpStatusCodes from '#src/common/constants/HttpStatusCodes.ts';
+import { RouteError } from './common/classes/route-errors.ts';
+import HttpStatusCodes from './common/constants/HttpStatusCodes.ts';
 
 import { Env, NodeEnvs } from './common/constants/env.constants.ts';
 import { apiRouter, BASE_API_PATH } from './routers/index.ts';

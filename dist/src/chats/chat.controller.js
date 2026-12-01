@@ -1,8 +1,8 @@
-import { ForbiddenError, UnauthorizedError, } from '#src/common/classes/route-errors.ts';
-import ChatMemberQuery from '../chatMembers/chatMember.query.ts';
-import ChatMessageStore from './chat.message.store.ts';
-import ChatQuery from './chat.query.ts';
-import { ChatValidation } from './chat.validation.ts';
+import { ForbiddenError, UnauthorizedError, } from "../common/classes/route-errors.js";
+import ChatMemberQuery from "../chatMembers/chatMember.query.js";
+import ChatMessageStore from "./chat.message.store.js";
+import ChatQuery from "./chat.query.js";
+import { ChatValidation } from "./chat.validation.js";
 function getAuthenticatedUserId(request) {
     if (!request.userId)
         throw new UnauthorizedError('Authentication required');

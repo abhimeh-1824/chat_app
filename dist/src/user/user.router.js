@@ -1,9 +1,9 @@
 import { Router } from 'express';
-import authenticate from '#src/middlewares/auth.middleware.ts';
-import validate from '#src/middlewares/validate.middleware.ts';
-import UserController from './user.controller.ts';
-import UserPaths from './user.paths.ts';
-import { UserValidation } from './user.validation.ts';
+import authenticate from "../middlewares/auth.middleware.js";
+import validate from "../middlewares/validate.middleware.js";
+import UserController from "./user.controller.js";
+import UserPaths from "./user.paths.js";
+import { UserValidation } from "./user.validation.js";
 const router = Router();
 router.post(UserPaths.Register, validate({ body: UserValidation.Create }), UserController.register);
 router.post(UserPaths.Login, validate({ body: UserValidation.Login }), UserController.login);

@@ -1,7 +1,7 @@
 import { Router } from 'express';
 
-import authenticate from '#src/middlewares/auth.middleware.ts';
-import validate from '#src/middlewares/validate.middleware.ts';
+import authenticate from '../middlewares/auth.middleware.ts';
+import validate from '../middlewares/validate.middleware.ts';
 
 import UserController from './user.controller.ts';
 import UserPaths from './user.paths.ts';

@@ -10,8 +10,8 @@ import {
   InternalServerError,
   NotFoundError,
   UnauthorizedError,
-} from '#src/common/classes/route-errors.ts';
-import { Env } from '#src/common/constants/env.constants.ts';
+} from '../common/classes/route-errors.ts';
+import { Env } from '../common/constants/env.constants.ts';
 
 import ChatQuery from '../chats/chat.query.ts';
 import UserQuery from './user.query.ts';

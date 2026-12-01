@@ -1,1 +1,1 @@
-import { chatMembers } from './chatMember.model.ts';
+import { chatMembers } from "./chatMember.model.js";

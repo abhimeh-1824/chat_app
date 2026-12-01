@@ -1,4 +1,4 @@
-import { BadRequestError } from '#src/common/classes/route-errors.ts';
+import { BadRequestError } from "../common/classes/route-errors.js";
 const validate = (schemas) => {
     return (req, _res, next) => {
         for (const [source, schema] of Object.entries(schemas)) {

@@ -1,1 +1,1 @@
-import { users } from './user.model.ts';
+import { users } from "./user.model.js";

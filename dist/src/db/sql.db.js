@@ -1,6 +1,6 @@
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
-import { Env } from '#src/common/constants/env.constants.ts';
+import { Env } from "../common/constants/env.constants.js";
 let pool;
 let database;
 function getPool() {

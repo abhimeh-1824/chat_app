@@ -1,6 +1,6 @@
 import { and, asc, eq, inArray } from 'drizzle-orm';
 
-import Database from '#src/db/sql.db.ts';
+import Database from '../db/sql.db.ts';
 
 import { chatMembers } from './chatMember.model.ts';
 

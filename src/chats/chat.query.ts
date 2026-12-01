@@ -5,9 +5,9 @@ import {
   ForbiddenError,
   InternalServerError,
   NotFoundError,
-} from '#src/common/classes/route-errors.ts';
-import Database from '#src/db/sql.db.ts';
-import { users } from '#src/user/user.model.ts';
+} from '../common/classes/route-errors.ts';
+import Database from '../db/sql.db.ts';
+import { users } from '../user/user.model.ts';
 
 import { chatMembers } from '../chatMembers/chatMember.model.ts';
 import ChatMemberQuery from '../chatMembers/chatMember.query.ts';

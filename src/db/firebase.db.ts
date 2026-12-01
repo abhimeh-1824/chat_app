@@ -1,7 +1,7 @@
 import { cert, getApps, initializeApp } from 'firebase-admin/app';
 import { getFirestore, type Firestore } from 'firebase-admin/firestore';
 
-import { Env } from '#src/common/constants/env.constants.ts';
+import { Env } from '../common/constants/env.constants.ts';
 
 const FIREBASE_APP_NAME = 'backend-firestore';
 

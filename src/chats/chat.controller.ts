@@ -5,7 +5,7 @@ import type { infer as Infer } from 'zod';
 import {
   ForbiddenError,
   UnauthorizedError,
-} from '#src/common/classes/route-errors.ts';
+} from '../common/classes/route-errors.ts';
 
 import ChatMemberQuery from '../chatMembers/chatMember.query.ts';
 import ChatMessageStore from './chat.message.store.ts';

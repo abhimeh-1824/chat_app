@@ -1,1 +1,1 @@
-import { chats } from './chat.model.ts';
+import { chats } from "./chat.model.js";

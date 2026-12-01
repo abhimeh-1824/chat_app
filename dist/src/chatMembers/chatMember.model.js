@@ -1,6 +1,6 @@
 import { boolean, pgTable, timestamp, unique, uuid } from 'drizzle-orm/pg-core';
-import { chats } from '#src/chats/chat.model.ts';
-import { users } from '#src/user/user.model.ts';
+import { chats } from "../chats/chat.model.js";
+import { users } from "../user/user.model.js";
 export const chatMembers = pgTable('chat_members', {
     id: uuid('id').primaryKey().defaultRandom(),
     chatId: uuid('chat_id')

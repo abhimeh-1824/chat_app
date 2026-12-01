@@ -2,7 +2,7 @@
 import type { RequestHandler } from 'express';
 import type { ZodType } from 'zod';
 
-import { BadRequestError } from '#src/common/classes/route-errors.ts';
+import { BadRequestError } from '../common/classes/route-errors.ts';
 
 interface ValidationSchemas {
   body?: ZodType;

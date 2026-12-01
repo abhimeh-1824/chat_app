@@ -1,9 +1,9 @@
 import { Router } from 'express';
-import authenticate from '#src/middlewares/auth.middleware.ts';
-import validate from '#src/middlewares/validate.middleware.ts';
-import ChatController from './chat.controller.ts';
-import ChatPaths from './chat.paths.ts';
-import { ChatValidation } from './chat.validation.ts';
+import authenticate from "../middlewares/auth.middleware.js";
+import validate from "../middlewares/validate.middleware.js";
+import ChatController from "./chat.controller.js";
+import ChatPaths from "./chat.paths.js";
+import { ChatValidation } from "./chat.validation.js";
 const router = Router();
 router.use(authenticate);
 router.post(ChatPaths.Create, validate({ body: ChatValidation.Create }), ChatController.create);

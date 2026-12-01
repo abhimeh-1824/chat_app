@@ -1,4 +1,4 @@
-import HttpStatusCodes from '../constants/HttpStatusCodes.ts';
+import HttpStatusCodes from "../constants/HttpStatusCodes.js";
 export class RouteError extends Error {
     errors;
     status;

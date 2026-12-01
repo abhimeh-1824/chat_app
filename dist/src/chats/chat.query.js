@@ -1,10 +1,10 @@
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
-import { BadRequestError, ForbiddenError, InternalServerError, NotFoundError, } from '#src/common/classes/route-errors.ts';
-import Database from '#src/db/sql.db.ts';
-import { users } from '#src/user/user.model.ts';
-import { chatMembers } from '../chatMembers/chatMember.model.ts';
-import ChatMemberQuery from '../chatMembers/chatMember.query.ts';
-import { chats } from './chat.model.ts';
+import { BadRequestError, ForbiddenError, InternalServerError, NotFoundError, } from "../common/classes/route-errors.js";
+import Database from "../db/sql.db.js";
+import { users } from "../user/user.model.js";
+import { chatMembers } from "../chatMembers/chatMember.model.js";
+import ChatMemberQuery from "../chatMembers/chatMember.query.js";
+import { chats } from "./chat.model.js";
 const MAX_GROUP_MEMBERS = 50;
 async function lockGroup(transaction, chatId) {
     const [chat] = await transaction

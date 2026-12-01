@@ -1,3 +1,4 @@
+
 {
   "compilerOptions": {
     "target": "ES2022",
@@ -7,13 +8,13 @@
     "strict": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    // Node runs the .ts files directly and tsc only typechecks, so imports
-    // name the .ts files
+
     "noEmit": false,
     "outDir": "dist",
-    // "allowImportingTsExtensions": true,
-    // Node strips types one file at a time, so type-only imports must say so
-    // and syntax that needs compiling (enums, namespaces...) isn't allowed
+
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,
     "useUnknownInCatchVariables": false,
@@ -24,5 +25,5 @@
     "src/**/*.ts",
     "eslint.config.ts"
   ],
-  "exclude": ["src/public/*"]
+  // "exclude": ["src/public/*"]
 }

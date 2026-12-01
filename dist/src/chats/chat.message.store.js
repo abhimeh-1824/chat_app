@@ -1,7 +1,7 @@
 import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { z } from 'zod';
-import { NotFoundError } from '#src/common/classes/route-errors.ts';
-import FirebaseDb from '#src/db/firebase.db.ts';
+import { NotFoundError } from "../common/classes/route-errors.js";
+import FirebaseDb from "../db/firebase.db.js";
 const MessageDocumentSchema = z.object({
     senderId: z.uuid(),
     text: z.string(),

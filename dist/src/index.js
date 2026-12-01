@@ -1,8 +1,8 @@
 import logger from 'jet-logger';
-import { Env } from './common/constants/env.constants.ts';
-import FirebaseDb from './db/firebase.db.ts';
-import Database from './db/sql.db.ts';
-import server from './server.ts';
+import { Env } from "./common/constants/env.constants.js";
+import FirebaseDb from "./db/firebase.db.js";
+import Database from "./db/sql.db.js";
+import server from "./server.js";
 // ========================================================================= //
 //                                 CONSTANTS                                 //
 // ========================================================================= //

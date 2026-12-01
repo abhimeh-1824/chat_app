@@ -1,6 +1,6 @@
 
 import { eq } from 'drizzle-orm';
-import Database from '#src/db/sql.db.ts';
+import Database from '../db/sql.db.ts';
 import { users } from './user.model.ts';
 import type { UserInput } from './user.types.ts';
 

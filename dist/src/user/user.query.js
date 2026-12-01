@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm';
-import Database from '#src/db/sql.db.ts';
-import { users } from './user.model.ts';
+import Database from "../db/sql.db.js";
+import { users } from "./user.model.js";
 class UserQuery {
     async create(data) {
         const [user] = await Database.getDatabase()

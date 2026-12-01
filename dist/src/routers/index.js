@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import ChatPaths from '#src/chats/chat.paths.ts';
-import ChatRouter from '#src/chats/chat.router.ts';
-import UserPaths from '#src/user/user.paths.ts';
-import UserRouter, { UserChatsRouter } from '#src/user/user.router.ts';
+import ChatPaths from "../chats/chat.paths.js";
+import ChatRouter from "../chats/chat.router.js";
+import UserPaths from "../user/user.paths.js";
+import UserRouter, { UserChatsRouter } from "../user/user.router.js";
 const router = Router();
 router.use(ChatPaths.Base, ChatRouter);
 router.use(UserPaths.Base, UserRouter);

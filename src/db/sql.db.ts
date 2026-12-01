@@ -1,7 +1,7 @@
 import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
 
-import { Env } from '#src/common/constants/env.constants.ts';
+import { Env } from '../common/constants/env.constants.ts';
 
 type Database = NodePgDatabase;
 

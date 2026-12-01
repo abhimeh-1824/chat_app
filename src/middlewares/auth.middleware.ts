@@ -2,11 +2,11 @@
 import type { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 
-import { Env } from '#src/common/constants/env.constants.ts';
+import { Env } from '../common/constants/env.constants.ts';
 import {
   InternalServerError,
   RouteError,
-} from '#src/common/classes/route-errors.ts';
+} from '../common/classes/route-errors.ts';
 
 export interface AuthRequest extends Request {
   userId?: string;
