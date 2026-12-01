@@ -2,7 +2,6 @@ import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import { createRequire } from 'node:module';
 import express, {} from 'express';
-import logger from 'jet-logger';
 import morgan from 'morgan';
 import path from 'path';
 import { RouteError } from "./common/classes/route-errors.js";

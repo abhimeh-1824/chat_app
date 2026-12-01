@@ -8,7 +8,6 @@ import express, {
   type Response,
 } from 'express';
 import type { HelmetOptions } from 'helmet';
-import logger from 'jet-logger';
 import morgan from 'morgan';
 import path from 'path';
 
