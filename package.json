@@ -17,7 +17,7 @@
     "#src/*": "./src/*"
   },
   "engines": {
-    "node": "^22.18.0 || ^24.0.0 || >=26.0.0"
+    "node": "22.x"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
