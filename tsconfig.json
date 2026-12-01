@@ -9,7 +9,8 @@
     "forceConsistentCasingInFileNames": true,
     // Node runs the .ts files directly and tsc only typechecks, so imports
     // name the .ts files
-    "noEmit": true,
+    "noEmit": false,
+    "outDir": "dist",
     "allowImportingTsExtensions": true,
     // Node strips types one file at a time, so type-only imports must say so
     // and syntax that needs compiling (enums, namespaces...) isn't allowed
