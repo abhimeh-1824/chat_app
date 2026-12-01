@@ -1,0 +1,11 @@
+**/node_modules
+**/**/*.log
+tsconfig.tsbuildinfo
+
+# Keep production secrets out of git; share values through your deploy tooling
+config/.env.production
+config/.env.development
+.env
+.env.local
+*firebase-adminsdk*.json
+node_modules/

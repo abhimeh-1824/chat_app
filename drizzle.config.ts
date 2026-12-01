@@ -1,0 +1,16 @@
+/* eslint-disable no-process-env */
+import { defineConfig } from 'drizzle-kit';
+
+const databaseUrl = process.env.DATABASE_URL;
+
+if (!databaseUrl) {
+  throw new Error('DATABASE_URL is required for Drizzle migrations');
+}
+
+export default defineConfig({
+  dialect: 'postgresql',
+  schema: './src/**/*.model.ts',
+  out: './drizzle',
+  dbCredentials: { url: databaseUrl },
+  schemaFilter: ['public'],
+});

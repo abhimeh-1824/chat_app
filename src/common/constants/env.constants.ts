@@ -1,0 +1,51 @@
+/* eslint-disable no-process-env */
+import logger from 'jet-logger';
+import { z } from 'zod';
+
+// ========================================================================= //
+//                                 CONSTANTS                                 //
+// ========================================================================= //
+
+// NOTE: These need to match the names of your ".env" files
+export const NodeEnvs = {
+  DEVELOPMENT: 'development',
+  PRODUCTION: 'production',
+} as const;
+export type NodeEnvs = z.infer<typeof NodeEnvsEnum>;
+
+export const Env = {
+  NODE_ENV: process.env.NODE_ENV?.toLowerCase(),
+  PORT: Number(process.env.PORT),
+  DATABASE_URL: process.env.DATABASE_URL,
+  FIREBASE_PROJECT_ID: process.env.FIREBASE_PROJECT_ID,
+  FIREBASE_CLIENT_EMAIL: process.env.FIREBASE_CLIENT_EMAIL,
+  FIREBASE_PRIVATE_KEY: process.env.FIREBASE_PRIVATE_KEY,
+  JWT_SECRET: process.env.JWT_SECRET,
+} as const;
+
+// ========================================================================= //
+//                                   EXEC                                    //
+// ========================================================================= //
+
+const NodeEnvsEnum = z.enum(NodeEnvs, 'Not a valid node environment');
+
+const EnvSchema = z.object({
+  NODE_ENV: NodeEnvsEnum,
+  PORT: z.uint32('Express port must be a positive integer'),
+  DATABASE_URL: z.url(),
+  FIREBASE_PROJECT_ID: z.string().min(1).optional(),
+  FIREBASE_CLIENT_EMAIL: z.email().optional(),
+  FIREBASE_PRIVATE_KEY: z.string().min(1).optional(),
+  JWT_SECRET: z.string().min(1).optional(),
+});
+
+// ===================== Validate Environment Variables ==================== //
+
+{
+  try {
+    EnvSchema.parse(Env);
+  } catch (err) {
+    logger.err(err);
+    throw err;
+  }
+}

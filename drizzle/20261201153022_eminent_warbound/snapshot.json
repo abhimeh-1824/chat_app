@@ -1,0 +1,242 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "34820776-8a94-4b81-99a0-98175e3d5ad0",
+  "prevIds": [
+    "e189ecdf-cf20-491c-84f8-ac233355b373"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "users",
+        "users_email_idx"
+      ],
+      "writes": [
+        "s|idx|public.users_email_idx",
+        "n|idx|public.users_email_idx",
+        "e|idx|public.users_email_idx",
+        "n|rel|public.users_email_idx"
+      ],
+      "reads": [
+        "e|tbl|public.users",
+        "n|sch|public",
+        "e|col|public.users.email"
+      ],
+      "sharedWrites": []
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "chat_members",
+        "is_admin"
+      ],
+      "writes": [
+        "s|col|public.chat_members.is_admin",
+        "n|col|public.chat_members.is_admin",
+        "e|col|public.chat_members.is_admin"
+      ],
+      "reads": [
+        "n|tbl|public.chat_members",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "chats",
+        "type"
+      ],
+      "writes": [
+        "s|col|public.chats.type",
+        "n|col|public.chats.type",
+        "e|col|public.chats.type"
+      ],
+      "reads": [
+        "n|tbl|public.chats",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "chats",
+        "name"
+      ],
+      "writes": [
+        "s|col|public.chats.name",
+        "n|col|public.chats.name",
+        "e|col|public.chats.name"
+      ],
+      "reads": [
+        "n|tbl|public.chats",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "chat_users",
+        "chat_users_email_idx"
+      ],
+      "writes": [
+        "s|idx|public.chat_users_email_idx",
+        "n|idx|public.chat_users_email_idx",
+        "e|idx|public.chat_users_email_idx",
+        "n|rel|public.chat_users_email_idx"
+      ],
+      "reads": [
+        "n|tbl|public.chat_users",
+        "n|sch|public",
+        "n|col|public.chat_users.email"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "chats"
+      ],
+      "writes": [
+        "s|ck|public.chats.chats_type_check",
+        "n|ck|public.chats.chats_type_check",
+        "e|ck|public.chats.chats_type_check",
+        "n|con|public.chats.chats_type_check"
+      ],
+      "reads": [
+        "n|tbl|public.chats",
+        "n|sch|public",
+        "n|col|public.chats.type"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "chats"
+      ],
+      "writes": [
+        "s|ck|public.chats.chats_group_name_check",
+        "n|ck|public.chats.chats_group_name_check",
+        "e|ck|public.chats.chats_group_name_check",
+        "n|con|public.chats.chats_group_name_check"
+      ],
+      "reads": [
+        "n|tbl|public.chats",
+        "n|sch|public",
+        "n|col|public.chats.type",
+        "n|col|public.chats.name"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chat_members",
+        "name": "is_admin",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chats",
+        "name": "type",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'direct'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chats",
+        "name": "name",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chat_users",
+        "name": "chat_users_email_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "email",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chats",
+        "name": "chats_type_check",
+        "value": "\"type\" IN ('direct', 'group')",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "chats",
+        "name": "chats_group_name_check",
+        "value": "\"type\" = 'direct' OR (\"name\" IS NOT NULL AND length(trim(\"name\")) > 0)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"users_email_idx\"]"
+    }
+  ]
+}
